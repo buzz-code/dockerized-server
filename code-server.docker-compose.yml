@@ -13,8 +13,8 @@ services:
       - 7443:443
     restart: unless-stopped
     environment:
-      - PASSWORD=codeAdmin
-      - SUDO_PASSWORD=codeAdmin
+      - PASSWORD=${CODE_SERVER_PASSWORD:?set CODE_SERVER_PASSWORD}
+      - SUDO_PASSWORD=${CODE_SERVER_SUDO_PASSWORD:?set CODE_SERVER_SUDO_PASSWORD}
       - DOCKER_MODS=linuxserver/mods:code-server-nodejs
       - SSL_CERT_PATH=/root/code-server/certs/code-server+3.pem
       - SSL_KEY_PATH=/root/code-server/certs/code-server+3-key.pem

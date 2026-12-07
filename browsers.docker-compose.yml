@@ -4,19 +4,19 @@ services:
         ports:
             - '6901:6901'
         environment:
-            - VNC_PW=password
+            - VNC_PW=${VNC_PW:?set VNC_PW}
         image: 'kasmweb/tor-browser:1.12.0'
 
     brave:
         ports:
             - '6902:6901'
         environment:
-            - VNC_PW=password
+            - VNC_PW=${VNC_PW:?set VNC_PW}
         image: 'kasmweb/brave:1.12.0'
 
     chrome:
         ports:
             - '6903:6901'
         environment:
-            - VNC_PW=password
+            - VNC_PW=${VNC_PW:?set VNC_PW}
         image: 'kasmweb/chrome:1.12.0'
